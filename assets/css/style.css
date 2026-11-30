@@ -2,7 +2,7 @@
    COREBIQ — Material Design 3 inspired website styles
 ===================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@500;600&family=Roboto:wght@400;500;600;700&display=swap');
 
 :root {
     /* Gemini Primary & Accent Tokens */
@@ -27,7 +27,8 @@
     --border-color: #dde3ea;
 
     /* Shape & Motion */
-    --font-site: 'Outfit', system-ui, sans-serif;
+    --font-site: 'Roboto', system-ui, sans-serif;
+    --font-heading: 'Poppins', var(--font-site);
     --heading-tracking: -0.025em;
     --radius-control: 4px;
     --radius-card: 20px;
@@ -60,7 +61,7 @@ h1,
 h2,
 h3,
 h4 {
-    font-family: var(--font-site);
+    font-family: var(--font-heading);
     color: var(--text-primary);
     line-height: 1.2;
     font-weight: 500;
@@ -980,11 +981,9 @@ a {
 }
 
 .footer-action-row a {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-control);
-    background: var(--bg-page);
-    border: 1px solid var(--border-color);
     color: var(--text-secondary);
     display: inline-flex;
     align-items: center;
@@ -992,10 +991,16 @@ a {
     transition: all var(--transition-m3);
 }
 
-.footer-action-row a:hover {
-    background: var(--gemini-blue-soft);
-    border-color: transparent;
-    color: var(--gemini-blue);
+.footer-action-row a > svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+}
+
+.footer-action-row a:hover,
+.footer-action-row a:focus-visible {
+    background: var(--surface-hover);
+    color: var(--text-primary);
 }
 
 .foot-bottom {
@@ -1107,6 +1112,7 @@ a {
 
 :lang(ar) {
     --font-site: 'Noto Sans Arabic', system-ui, sans-serif;
+    --font-heading: var(--font-site);
     --heading-tracking: normal;
 }
 
@@ -1428,6 +1434,12 @@ select {
     flex-wrap: wrap;
 }
 
+.footer-links .footer-label {
+    font-size: inherit;
+    color: inherit;
+    margin-bottom: 0;
+}
+
 .footer-brand .brand-lockup {
     mix-blend-mode: multiply;
 }
@@ -1469,17 +1481,58 @@ select {
     }
 
     .footer-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px 12px;
+        grid-template-columns: minmax(0, 1fr) repeat(2, minmax(88px, 1fr));
+        gap: 20px 8px;
+        overflow-wrap: anywhere;
     }
 
     .footer-brand {
         grid-column: 1 / -1;
     }
 
-    .footer-action-row a {
-        width: 36px;
-        height: 36px;
+    .footer-action-row {
+        gap: 0;
+    }
+
+    body {
+        font-size: 17px;
+    }
+
+    .home-hero p {
+        font-size: 18px;
+    }
+
+    .section-head p,
+    .cta p,
+    .page-hero p,
+    .founder-bio,
+    .founder-preview-copy p,
+    .founder-vision p {
+        font-size: 17px;
+    }
+
+    .tile h3 {
+        font-size: 20px;
+    }
+
+    .tile p,
+    .strip > div,
+    .industry-list a,
+    .drawer-links a,
+    .btn,
+    .footer-brand p,
+    .site-footer h3,
+    .footer-links a {
+        font-size: 16px;
+    }
+
+    .site-footer {
+        padding-block: 36px 24px;
+    }
+
+    .foot-bottom {
+        margin-top: 24px;
+        font-size: 14px;
     }
 }
 
