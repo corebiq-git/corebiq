@@ -1,0 +1,7 @@
+.founder-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: clamp(24px, 5vw, 48px);
+    border-radius: var(--radius-panel);
+}
